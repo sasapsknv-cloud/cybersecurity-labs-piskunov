@@ -23,8 +23,5 @@ python cipher_compare.py --menu   # інтерактивне меню
 ```
 lab02/
 ├── cipher_compare.py
-├── demo_output.txt     # результат демонстрації
-├── frequencies.png     # гістограми частот
-├── screenshots/
 └── README.md
 ```
