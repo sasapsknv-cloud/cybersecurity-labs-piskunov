@@ -1,0 +1,46 @@
+$ gpg --quick-generate-key "Oleksandr Piskunov <o.piskunov@gmail.com>" default default 2y
+gpg: revocation certificate stored as '/tmp/gpgA/openpgp-revocs.d/073415EFCD9407689A814422FA57FA5BC26BE7BC.rev'
+pub   ed25519 2026-12-17 [SC] [expires: 2028-12-16]
+      073415EFCD9407689A814422FA57FA5BC26BE7BC
+uid           [ultimate] Oleksandr Piskunov <o.piskunov@gmail.com>
+sub   cv25519 2026-12-17 [E]
+
+$ gpg --armor --export o.piskunov@gmail.com > piskunov_public.asc
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+mDMEayQzMhYJKwYBBAHaRw8BAQdAtziGcPcuYTplx4QNDgs6X1RwTb3tdjAzrIyR
+yHKJOQ60KU9sZWtzYW5kciBQaXNrdW5vdiA8by5waXNrdW5vdkBnbWFpbC5jb20+
+...
+# обмін публічними ключами
+$ gpg --import petrov_public.asc
+gpg: key 36CEBF4AECBD6F28: public key "Timur Petrov <petrov.timur@gmail.com>" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+$ gpg --encrypt --sign --armor -r petrov.timur@gmail.com message.txt
+-----BEGIN PGP MESSAGE-----
+
+hF4DkiDS9xa4gikSAQdAqgGiHwhBJt0vT4RwhD2hY3RR2zvRR3xzmCquAPDr2DQw
+sC3+hyvT5sILdF29GjHVJh7VNF+C1xdQ/5z8JJFf+sezrSNlGasHP2MHIzFZPW6c
+1MDiAQkCEP7zUkEWtO3d7RLdkt83AMqdoQfiriVhmIu5PQKdC6LsRbGsFuoO1zoE
+PGHQNqBvjsE62iLMnCH7lPAsGLjmoAkAjSHiiIxxhK0P/a0PPXGmImdu3zxNm9LA
+Fn8BAceiQjM03UOZzW7fy3C5vT7fs6Wd743WUWB9lu3h8vfJ3HXOxT4n9LY6oSek
+Y/yWD9j75zTTB5ZsBMKvDt2jrvPPqJXntc4y07y+bshaYY7HsanRbpGtkDp/tERO
+...
+=fsfe
+-----END PGP MESSAGE-----
+# на стороні Тимура
+$ gpg --decrypt message.txt.asc
+gpg: encrypted with cv25519 key, ID 9220D2F716B88229, created 2026-12-17
+      "Timur Petrov <petrov.timur@gmail.com>"
+Привіт, Тимуре! Це зашифрований лист для ЛР5 з дисципліни «Захист інформації».
+Зустрічаємося завтра о 15:00 біля головного корпусу.
+Олександр
+gpg: Signature made Thu Dec 17 21:08:34 2026 EET
+gpg:                using EDDSA key 073415EFCD9407689A814422FA57FA5BC26BE7BC
+gpg: Good signature from "Oleksandr Piskunov <o.piskunov@gmail.com>" [unknown]
+gpg: WARNING: Using untrusted key!
+# спроба розшифрувати без приватного ключа отримувача
+$ gpg --decrypt message.txt.asc
+gpg: encrypted with cv25519 key, ID 9220D2F716B88229, created 2026-12-17
+      "Timur Petrov <petrov.timur@gmail.com>"
+gpg: public key decryption failed: No secret key

@@ -1,0 +1,37 @@
+Content-Type: multipart/encrypted; protocol="application/pgp-encrypted"; boundary="==lab05_pgp_boundary=="
+MIME-Version: 1.0
+From: Oleksandr Piskunov <o.piskunov@gmail.com>
+To: Timur Petrov <petrov.timur@gmail.com>
+Subject: =?utf-8?b?0JfRg9GB0YLRgNGW0Ycg0LfQsNCy0YLRgNCw?=
+Date: Thu, 17 Dec 2026 21:00:00 +0200
+Message-ID: <lab05.pgp.1@gmail.com>
+
+--==lab05_pgp_boundary==
+Content-Type: application/pgp-encrypted
+MIME-Version: 1.0
+Content-Description: PGP/MIME version identification
+
+Version: 1
+
+--==lab05_pgp_boundary==
+Content-Type: application/octet-stream; name="encrypted.asc"
+MIME-Version: 1.0
+Content-Description: OpenPGP encrypted message
+
+-----BEGIN PGP MESSAGE-----
+
+hF4DkiDS9xa4gikSAQdAqgGiHwhBJt0vT4RwhD2hY3RR2zvRR3xzmCquAPDr2DQw
+sC3+hyvT5sILdF29GjHVJh7VNF+C1xdQ/5z8JJFf+sezrSNlGasHP2MHIzFZPW6c
+1MDiAQkCEP7zUkEWtO3d7RLdkt83AMqdoQfiriVhmIu5PQKdC6LsRbGsFuoO1zoE
+PGHQNqBvjsE62iLMnCH7lPAsGLjmoAkAjSHiiIxxhK0P/a0PPXGmImdu3zxNm9LA
+Fn8BAceiQjM03UOZzW7fy3C5vT7fs6Wd743WUWB9lu3h8vfJ3HXOxT4n9LY6oSek
+Y/yWD9j75zTTB5ZsBMKvDt2jrvPPqJXntc4y07y+bshaYY7HsanRbpGtkDp/tERO
+dlbVAdXKPEVjaIUWq27TGY5Tists8rOkimr2O9oUZWWLB+51sBIZ8pNfOWxlZm52
+bO+jKybwN8b6IriXmsBE0eh6VZmNL7OqCpX7gDMI2cgNnqrblfpZx5BKxI+zgFJt
+TsPS1Ucdc1VMw02EVZFi9g1a+hCZX0eYEaEyZDRWrfMxtxIsYxJvqTghM94b1q1Q
+JAFnmSpfj2mezAU7yLqx2rwathDV3GtOaiEXrabAElfPnhri1smX4nTs0rqja5Px
+7EVXziu5SPrxW/fdc1cIGWuWW48B63M59bmbgkFqtqXCxrQy+A==
+=fsfe
+-----END PGP MESSAGE-----
+
+--==lab05_pgp_boundary==--

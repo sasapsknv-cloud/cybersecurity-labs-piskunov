@@ -1,0 +1,40 @@
+========================================================================
+1. ПЕРЕВІРКА РЕАЛІЗАЦІЇ AES-256
+Тестовий вектор FIPS-197 (C.3): 8ea2b7ca516745bfeafc49904b496089 -> збігається
+Зворотне перетворення: True
+AES-256-CBC (1000 випадкових байтів) збігається з OpenSSL: True
+========================================================================
+2. ШИФРУВАННЯ ПАРОЛЕМ З ПЕРСОНАЛЬНИХ ДАНИХ
+Пароль: OleksandrPiskunov2004 -> ключ = PBKDF2-HMAC-SHA256(пароль, сіль, 200 000)
+Повідомлення: Зустрічаємося завтра о 15:00 біля головного корпусу ХНЕУ
+Шифротекст (0.07 с):
+  WkkwNY0PpxIQMaICkdQ798+X4Z0lUOw0GdBfGxmAgu3Q50w5SPrqGSd4ubB9y9PMb5aVhdZRm+Qp/Iwr/+mc7Pf2PTppnmyAyemlgHja7hgP1wHOpXBPRU7YqgUIbTneVrocyanIkelG3yXNd6rL/UFNDxP0hUoMOIVUZrI4+ANNm4w5SGRboc+BROsYuJcyyCfINbGn7Ui2cl3gigJvkqlO+zCcUQAW9ht6/4hrbENRRdxf
+Повторне шифрування (інші сіль та IV):
+  WkkwNb/YzfuDZo1GdiNVBiccbxvX+QVTWunrpMnFkqRvxpodRjK28fd4SAhDYYtTVqci8/Fwq5qsrMJdjpSznMbeKUPMzdahHAXAd5o+r2A1EfRAdrRAzeONFHcVIZ3HJ9CcBLmIWBYQTKq8aEOQjevYz5RODDz+ZMdM72MaBTs+6YCmjmQds1uLfXO8fRUNwnls78+ua4X5E9K8GlJ/+/YVIDpp2ILbzUKhqhl48pAnfsXj
+Розшифровано: Зустрічаємося завтра о 15:00 біля головного корпусу ХНЕУ
+Неправильний пароль: перевірка HMAC не пройдена: неправильний ключ або повідомлення змінено
+Змінено 1 символ шифротексту: перевірка HMAC не пройдена: неправильний ключ або повідомлення змінено
+========================================================================
+3. ОБМІН КЛЮЧАМИ ДІФФІ–ГЕЛЛМАНА
+p – 2048-бітове просте число (група ffdhe2048, RFC 7919), g = 2
+Олександр: публічний ключ A = g^a mod p, відбиток 42DD FA2F 659A 2D1E CD58
+Тимур: публічний ключ B = g^b mod p, відбиток 4AFB 6302 908F E9E1 2171
+Ключ Олександра  K = SHA-256(B^a mod p): a37e31864c572ec4379609699836a475 ...
+Ключ Тимура      K = SHA-256(A^b mod p): a37e31864c572ec4379609699836a475 ...
+Ключі збігаються: True
+Зловмисник (знає A і B, але не a чи b) отримує інший ключ: True
+========================================================================
+4. НАДСИЛАННЯ ЗАШИФРОВАНОГО ЛИСТА З ВКЛАДЕННЯМ
+Лист збережено: mail/outgoing.eml. Заголовки:
+  From: o.piskunov@gmail.com
+  To: petrov.timur@gmail.com
+  Subject: =?utf-8?b?0JvQoDU6INC30LDRiNC40YTRgNC+0LLQsNC90LjQuSDQu9C40YHRgg==?=
+  Date: Thu, 17 Dec 2026 21:08:45 +0200
+  Message-ID: <179753452561.508.4389300033254579656@gmail.com>
+  X-Encryption: AES-256-CBC + HMAC-SHA256 (lab05 email_crypto)
+  Content-Type: multipart/mixed; boundary="===============0253571599208889818=="
+Тіло: WkkwNbzg7VZnFfPk61gdSBO22ze9DKGjRqOggps18oQoUhk6qHyPuZYikdTT...
+Тимур розшифрував:
+  Текст: Привіт! Надсилаю розклад консультацій з Захисту інформації. Пароль від спільної папки скажу при зустрічі.
+  Вкладення rozklad.txt: Розклад консультацій: | Пн 10:00 – ауд. 214 | Чт 14:00 – ауд. 305 | 
+Спроба зловмисника: перевірка HMAC не пройдена: неправильний ключ або повідомлення змінено
