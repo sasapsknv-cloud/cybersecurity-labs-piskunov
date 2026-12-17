@@ -1,0 +1,31 @@
+$ gpg --quick-generate-key "Oleksandr Piskunov (lab04 test) <o.piskunov@gmail.com>" ed25519 sign 1y
+gpg: keybox '/tmp/gnupg/pubring.kbx' created
+gpg: /tmp/gnupg/trustdb.gpg: trustdb created
+gpg: directory '/tmp/gnupg/openpgp-revocs.d' created
+gpg: revocation certificate stored as '/tmp/gnupg/openpgp-revocs.d/1A5618A7E8E9D8468D8A6F01180F00A45B7E508D.rev'
+$ gpg --list-keys
+gpg: checking the trustdb
+gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+gpg: depth: 0  valid:   1  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 1u
+gpg: next trustdb check due at 2027-12-17
+pub   ed25519 2026-12-17 [SC] [expires: 2027-12-17]
+      1A5618A7E8E9D8468D8A6F01180F00A45B7E508D
+uid           [ultimate] Oleksandr Piskunov (lab04 test) <o.piskunov@gmail.com>
+
+$ gpg --armor --export o.piskunov@gmail.com > public_key.asc
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+mDMEayQUnxYJKwYBBAHaRw8BAQdAAEORjVKKuyjt82iuRUbuoN8mlHHG8tlla05o
+$ gpg --detach-sign --armor test_document.txt
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQQaVhin6OnYRo2KbwEYDwCkW35QjQUCayQUnwAKCRAYDwCkW35Q
+$ gpg --verify test_document.txt.asc test_document.txt
+gpg: Signature made Thu Dec 17 18:58:07 2026 EET
+gpg:                using EDDSA key 1A5618A7E8E9D8468D8A6F01180F00A45B7E508D
+gpg: Good signature from "Oleksandr Piskunov (lab04 test) <o.piskunov@gmail.com>" [ultimate]
+$ echo "Навички: Python, SQL, Git, C++" >> test_document.txt   # зміна документа
+$ gpg --verify test_document.txt.asc test_document.txt
+gpg: Signature made Thu Dec 17 18:58:07 2026 EET
+gpg:                using EDDSA key 1A5618A7E8E9D8468D8A6F01180F00A45B7E508D
+gpg: BAD signature from "Oleksandr Piskunov (lab04 test) <o.piskunov@gmail.com>" [ultimate]
