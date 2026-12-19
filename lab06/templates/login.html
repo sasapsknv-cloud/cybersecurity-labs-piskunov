@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h2>Вхід до порталу</h2>
+<form method="post"><p><label>Логін</label><input name="username" value="{{ request.form.username or '' }}"></p>
+<p><label>Пароль</label><input name="password" type="password" value="{{ request.form.password or '' }}"></p>
+<button>Увійти</button></form>
+{% if query %}<div>Виконаний SQL-запит:</div><div class="q">{{ query }}</div>{% endif %}
+{% if user %}<div class="ok">Вхід виконано як <b>{{ user.username }}</b> (роль: <b>{{ user.role }}</b>, id = {{ user.id }})</div>{% endif %}
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+{% endblock %}

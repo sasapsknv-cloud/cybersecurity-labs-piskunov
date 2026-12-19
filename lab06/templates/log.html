@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<h2>Журнал спроб SQL-ін'єкцій</h2>
+<table><tr><th>Час</th><th>Версія</th><th>Сторінка</th><th>Введені дані</th><th>Ознаки</th><th>Результат</th></tr>
+{% for r in rows %}<tr><td style="white-space:nowrap">{{ r[0] }}</td><td>{{ 'вразлива' if r[1]=='vuln' else 'захищена' }}</td><td>{{ r[2] }}</td>
+<td style="font-family:monospace">{{ r[3] }}</td><td>{{ r[4] }}</td><td>{{ 'знешкоджено' if r[5] else 'виконано' }}</td></tr>{% endfor %}</table>
+{% endblock %}

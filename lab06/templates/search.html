@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h2>Пошук студентів</h2>
+<form method="get"><p><label>Прізвище</label><input name="q" value="{{ q }}"></p>
+<p><label>Група</label><input name="group" value="{{ group }}"></p><button>Знайти</button></form>
+{% if query %}<div>Виконаний SQL-запит:</div><div class="q">{{ query }}</div>{% endif %}
+{% if error %}<div class="err">{{ error }}</div>{% endif %}
+{% if query and not error %}<p>Знайдено записів: <b>{{ rows|length }}</b></p>
+<table><tr><th>id</th><th>Прізвище</th><th>Ім'я</th><th>По батькові</th><th>Група</th><th>E-mail</th></tr>
+{% for r in rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</table>{% endif %}
+{% endblock %}

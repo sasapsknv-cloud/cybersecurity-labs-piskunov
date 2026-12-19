@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><title>Студентський портал – ЛР6</title>
+<style>
+ body{font-family:"DejaVu Sans",Arial,sans-serif;margin:0;background:#f4f6f9;color:#1d2330}
+ header{background:#1f3a5f;color:#fff;padding:14px 28px;display:flex;justify-content:space-between;align-items:center}
+ header a{color:#cfe0ff;margin-left:18px;text-decoration:none;font-size:14px}
+ .mode{padding:8px 28px;font-weight:bold;font-size:14px}
+ .vuln{background:#fde8e8;color:#9b1c1c;border-bottom:2px solid #e02424}
+ .secure{background:#e3f6ea;color:#05603a;border-bottom:2px solid #31a05c}
+ main{padding:22px 28px;max-width:980px}
+ form{background:#fff;padding:16px 18px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:16px}
+ input{padding:8px 10px;border:1px solid #c5ccd6;border-radius:5px;font-size:14px;width:300px;font-family:inherit}
+ label{display:inline-block;width:120px;font-size:14px}
+ button{padding:8px 18px;background:#1f3a5f;color:#fff;border:0;border-radius:5px;font-size:14px}
+ table{border-collapse:collapse;background:#fff;width:100%;font-size:13px}
+ th,td{border:1px solid #dde2ea;padding:6px 8px;text-align:left} th{background:#eef1f6}
+ .q{font-family:"DejaVu Sans Mono",monospace;font-size:12.5px;background:#1e1e1e;color:#d4d4d4;padding:10px 12px;border-radius:6px;white-space:pre-wrap;word-break:break-all}
+ .err{background:#fff3cd;border:1px solid #e0b252;padding:9px 12px;border-radius:5px;margin:10px 0}
+ .ok{background:#e3f6ea;border:1px solid #31a05c;padding:9px 12px;border-radius:5px;margin:10px 0}
+ h2{margin-top:0;font-size:20px}
+</style></head><body>
+<header><b>Студентський портал (навчальний)</b><span>
+ <a href="/vuln/login">Вхід (вразл.)</a><a href="/vuln/search">Пошук (вразл.)</a>
+ <a href="/secure/login">Вхід (захищ.)</a><a href="/secure/search">Пошук (захищ.)</a><a href="/log">Журнал атак</a></span></header>
+{% if version == 'vuln' %}<div class="mode vuln">ВРАЗЛИВА ВЕРСІЯ — запити формуються конкатенацією рядків</div>
+{% elif version == 'secure' %}<div class="mode secure">ЗАХИЩЕНА ВЕРСІЯ — параметризовані запити (prepared statements)</div>{% endif %}
+<main>{% block content %}{% endblock %}</main></body></html>
